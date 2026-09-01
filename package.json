@@ -124,6 +124,7 @@
     },
     "./server": "./dist/index.js",
     "./tui": "./dist/tui.js",
+    "./v2": "./dist/v2/index.js",
     "./schema.json": "./dist/oh-my-opencode.schema.json",
     "./package.json": "./package.json",
     "./bin/oh-my-opencode.js": "./bin/oh-my-opencode.js"
@@ -151,6 +152,7 @@
     "build:omo-native": "bun run script/build-omo-native.ts",
     "omob": "bun run script/build-omob.ts",
     "build:omo-schema": "bun run script/build-omo-schema.ts",
+    "build:v2": "node script/write-v2-shim.mjs",
     "build:model-capabilities": "bun run script/build-model-capabilities.ts",
     "clean": "rm -rf dist",
     "prepack": "bun run build:materialize-frontend",
