@@ -37,6 +37,7 @@ type ExecCommandOptions = {
   encoding: "utf-8"
   timeout: number
   stdio: ["pipe", "pipe", "pipe"]
+  windowsHide: true
 }
 
 export type OpenCodeVersionDeps = {
@@ -132,6 +133,7 @@ export function getOpenCodeVersion(deps: Partial<OpenCodeVersionDeps> = {}): str
         encoding: "utf-8",
         timeout: 5000,
         stdio: ["pipe", "pipe", "pipe"],
+        windowsHide: true,
       })
       .trim()
 
