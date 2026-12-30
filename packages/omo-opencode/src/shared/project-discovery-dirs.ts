@@ -113,6 +113,7 @@ export function detectWorktreePath(directory: string): string | undefined {
       encoding: "utf-8",
       timeout: 5000,
       stdio: ["pipe", "pipe", "pipe"],
+      windowsHide: true,
     }).trim()
     const normalizedWorktreePath = normalizePath(worktreePath)
 

@@ -218,6 +218,23 @@ describe("opencode-version", () => {
       expect(result).toBe("1.14.44")
     })
 
+    test("hides the console window of the version command", () => {
+      // given only the CLI fallback can answer
+      let windowsHide: boolean | undefined
+
+      // when getting version
+      getOpenCodeVersion({
+        getBinaryPath: () => null,
+        execCommand: (_command, options) => {
+          windowsHide = options.windowsHide
+          return "opencode 1.14.43"
+        },
+      })
+
+      // then a console-less host on Windows does not open a terminal window
+      expect(windowsHide).toBe(true)
+    })
+
     test("returns null when opencode binary execution fails", () => {
       // given package lookup is unavailable and the binary command fails
 
